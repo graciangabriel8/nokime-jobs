@@ -254,7 +254,7 @@ for slug in articles:
 print("articles: structured data on %d" % len(articles))
 
 # ---------------------------------------------------------------- the sitemap
-urls = [BASE + "mentions-legales/"]   # while Nokime Jobs is closed (3 Nov 2026) every other page goes to the home (.htaccess), which is noindex
+urls = []   # while Nokime Jobs is closed (3 Nov 2026) every other page goes to the home (.htaccess); the home and the legal notice are noindex, so nothing is listed
 def git(*a):
     r = subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else None
