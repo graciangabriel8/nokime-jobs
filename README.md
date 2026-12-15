@@ -2,6 +2,8 @@
 
 **Closed for now (since 3 Nov 2026).** `index.html` is a « bientôt » page (noindex); `.htaccess` sends every other page to it (302) and answers 503 for `api/offre.php`, `api/postuler.php` and `api/auth/`; the legal notice, `api/compte.php` and the daily tasks stay. The open home waits in `_home-ouvert.html`. Reopening = reverting the commit that closed the site. What follows describes the open site.
 
+**Reopening.** A plain `git revert` of the two closing commits (d54f28a, 308154f) does not apply: it already conflicted on `.htaccess`, and since the logo change of 15 Dec 2026 it conflicts on every page (the `?v=` lines) and would bring back the old home with the old mark. By hand instead: `index.html` becomes `_home-ouvert.html` as it stands (then delete that file); remove the closure block from `.htaccess` (its comment and the two rules under it); take back what 308154f removed, each from `git show 308154f^:<file>`: the legal notice's links and indexing, the lines of `robots.txt` and `sitemap.xml`, the line of `tools/build.py`; take `llms.txt` back from `git show d54f28a^:llms.txt`; then `tools/bump.py`, `tools/build.py`, `tools/check.py`.
+
 Stages, alternances et saisons en hôtellerie-restauration, en cuisine, en salle, à l’hébergement et au spa. Gratuit pour les candidats ; les établissements publient et répondent directement. Static, no build step for the pages; one small script renders the offer pages.
 
 - French is the source language and lives in the HTML; `js/site.js` reads it out of every `data-t` element at load. English lives in `js/i18n.js`.
