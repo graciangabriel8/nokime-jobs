@@ -26,9 +26,8 @@ wordmark = base64.b64encode((root / "fonts" / "archivo-wordmark.woff2").read_byt
 home = (root / "index.html").read_text(encoding="utf-8")   # the mark
 art = (root / "tools" / "og-drawing.svg").read_text(encoding="utf-8")   # the rail drawing
 drawing = re.search(r'<svg class="pass-drawing" viewBox="0 0 520 330"[^>]*>(.*?)</svg>', art, re.S).group(1).replace("currentColor", INK)
-mark = re.search(r'<svg class="mark" viewBox="0 0 32 32" aria-hidden="true">(.*?)</svg>', home, re.S).group(1)
-mark = (mark.replace('class="mk-t"', 'fill="%s" stroke="%s" stroke-width="1.8" stroke-linejoin="round"' % (PAPER, INK))
-            .replace('class="mk-b"', 'fill="%s"' % BLEU).replace('class="mk-rail"', 'fill="%s"' % INK))
+mark = re.search(r'<svg class="mark" viewBox="0 0 240 240" aria-hidden="true">(.*?)</svg>', home, re.S).group(1)   # the cut swallow
+mark = mark.replace('class="mk-up"', 'fill="%s"' % BLEU).replace('class="mk-lo"', 'fill="%s"' % INK)
 
 # QuickLook thumbnails a square: the 1200×630 card sits centred on a 1200×1200 canvas, cropped after.
 card = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
@@ -41,7 +40,7 @@ card = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" vi
 <g transform="translate(0,285)">
 <rect x="780" y="0" width="420" height="630" fill="{STEEL}"/>
 <g transform="translate(790,180) scale(.77)">{drawing}</g>
-<g transform="translate(66,58) scale(1.5)">{mark}</g>
+<g transform="translate(66,58) scale(.2)">{mark}</g>
 <text x="122" y="92" font-family="Bricolage Grotesque, Helvetica, sans-serif" font-size="32" fill="{INK}"><tspan font-family="Nokime Wordmark, Helvetica, sans-serif" font-weight="700" font-stretch="112%" letter-spacing="-0.48">nokime</tspan> Jobs</text>
 <text font-family="Bricolage Grotesque, Helvetica, sans-serif" font-size="64" letter-spacing="-1.1" fill="{INK}">
 <tspan x="70" y="258">Un stage ou une saison ?</tspan><tspan x="70" y="320" fill="{BLEU}">Lisez l’offre</tspan><tspan x="70" y="382" fill="{BLEU}">avant de postuler.</tspan></text>
@@ -52,7 +51,7 @@ card = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" vi
 # the icon: the mark, large, on the steel of the pass (drawn at width 1200 so QuickLook fills the frame)
 icon = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 180 180">
 <rect width="180" height="180" fill="{STEEL}"/>
-<g transform="translate(16.4,17.55) scale(4.6)">{mark}</g>
+<g transform="translate(90,90) scale(.69) translate(-123,-130.5)">{mark}</g>
 </svg>'''
 
 tmp = pathlib.Path(tempfile.mkdtemp())
@@ -70,7 +69,7 @@ if sys.argv[1:] == ["hirondelle"]:
 <g transform="translate(0,285)">
 <rect x="780" y="0" width="420" height="630" fill="{STEEL}"/>
 <g transform="translate(815,130) scale(3.4)">{swallow}</g>
-<g transform="translate(66,58) scale(1.5)">{mark}</g>
+<g transform="translate(66,58) scale(.2)">{mark}</g>
 <text x="122" y="92" font-family="Bricolage Grotesque, Helvetica, sans-serif" font-size="32" fill="{INK}"><tspan font-family="Nokime Wordmark, Helvetica, sans-serif" font-weight="700" font-stretch="112%" letter-spacing="-0.48">nokime</tspan> Jobs</text>
 <text font-family="Bricolage Grotesque, Helvetica, sans-serif" font-size="84" letter-spacing="-1.5" fill="{INK}">
 <tspan x="68" y="290" fill="{BLEU}">L’hirondelle</tspan><tspan x="68" y="372">de Nokime Jobs.</tspan></text>

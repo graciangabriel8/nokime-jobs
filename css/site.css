@@ -78,11 +78,10 @@ p,li{text-wrap:pretty}   /* no last word left alone on its line */
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;border-radius:4px}
 .brand .brandword{font-weight:800;font-stretch:85%}
 .brand .wordmark{font-family:'Nokime Wordmark',var(--sans);font-weight:700;font-stretch:112%;letter-spacing:-.015em}
-/* two tickets under the rail, the second printed blue */
+/* the cut swallow: blue above the cut, ink below */
 .mark{width:30px;height:30px;flex:none}
-.mark .mk-rail{fill:var(--ink)}
-.mark .mk-t{fill:var(--paper);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
-.mark .mk-b{fill:var(--bleu)}
+.mark .mk-up{fill:var(--bleu)}
+.mark .mk-lo{fill:var(--ink)}
 .nav{display:flex;gap:30px}
 .nav a{position:relative;font-size:15px;font-weight:500;padding:8px 0}
 .nav a:hover{color:var(--ink-2)}
