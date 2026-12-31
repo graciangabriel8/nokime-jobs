@@ -7,12 +7,12 @@
 // page is that form; a wrong key waits half a second. Only the key's SHA-256 is written here.
 // Runs on PHP 7.4+.
 ini_set('display_errors', '0');   // never print a warning (it would show server paths)
-const KEY_HASH = '00b38a17c19de011fa966018758c4a28f8b472986924e15ebc7d92e9f71c7665';
+const KEY_HASH = '28aa71a5ed786a745c952702cc6314a8a6a232089e56b41e9e16a751b3cbcd8e';
 
 $k = $_POST['k'] ?? '';
 if (!is_string($k) || $k === '' || !hash_equals(KEY_HASH, hash('sha256', $k))) {
     if ($k !== '') { usleep(500000); }
-    $lost = isset($_POST['effacer']) ? '<p>Clé refusée : rien n’a été effacé.</p>' : '';
+    $lost = isset($_POST['effacer']) ? '<p>Clé refusée : rien n’a été effacé.</p>' : ($k !== '' ? '<p role="alert">Clé refusée. Collez-la seule, sans espace avant ni après.</p>' : '');
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-store');
     header('X-Robots-Tag: noindex');
