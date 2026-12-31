@@ -719,3 +719,36 @@ main:has(> .pass:last-child) + .site-foot{border-top:0}
   .home .hd-band{padding:36px 0 40px}
   .home .band:last-of-type{padding:28px 0 36px}
 }
+
+/* ---------- the waitlist, on the closed page's door ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.liste{width:100%;max-width:520px;margin:28px auto 0;text-align:left}
+.liste[hidden],.liste-ok[hidden],.liste-err[hidden]{display:none}
+.liste fieldset{border:0;margin:0 0 16px;padding:0;min-width:0;justify-content:center}
+.liste .chip{flex:1}
+.liste .chip span{width:100%;height:52px;justify-content:center;font-size:17px}
+.liste .chip span{padding:0 10px;white-space:nowrap}
+/* the closed page holds a form: a smaller headline keeps it on one screen */
+.door-body:has(.liste) .headline{font-size:clamp(34px,5.4vw,76px)}
+.door-body:has(.liste) .lead{text-wrap:balance;margin-top:18px;max-width:40ch;font-size:clamp(16.5px,1.5vw,20px)}
+.door-body:has(.liste) .mark{margin-bottom:12px}
+.liste-row{display:flex;align-items:flex-end;gap:10px;margin:0 0 14px}
+.liste-f{flex:1;min-width:0;font-size:14px;font-weight:600}
+.liste-f.dept{flex:none;width:172px}
+.liste-f input{display:block;width:100%;height:52px;margin-top:6px;padding:0 16px;border:1.5px solid var(--ink-3);border-radius:12px;background:var(--paper);color:var(--ink);font:400 17px var(--sans)}
+.liste-f input::placeholder{color:var(--ink-3)}
+.liste-f input:focus-visible{outline:2.5px solid var(--bleu);outline-offset:2px;border-color:var(--ink)}
+.door .liste .btn.primary{width:100%;justify-content:center}
+.liste .btn[disabled]{opacity:.6}
+.liste-err{margin:12px 0 0;font-weight:600;text-align:center}
+.liste-note{text-wrap:balance;margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--ink-2);text-align:center}
+.liste-ok{max-width:30em;margin:28px auto 0;font-size:18px}
+.liste-ok:focus{outline:none}
+.liste-ok-t{line-height:1.12;text-wrap:balance;margin:0 0 12px;font-size:clamp(26px,3vw,36px);font-weight:800;color:var(--bleu)}
+.liste-ok p:last-child{margin:0}
+@media (min-width:701px){.door-body:has(.liste)::before{height:max(135%,540px)}}   /* the clearing also covers the links under the form */
+.liste-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:22px 0 0;font-size:14px;color:var(--ink-2)}
+.liste-links a{padding:4px 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.liste-links a:hover{color:var(--ink)}
+.liste-note a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+@media (max-width:420px){.liste .chip span{font-size:15px}.liste-f.dept{width:104px}}

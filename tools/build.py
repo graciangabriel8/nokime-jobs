@@ -62,7 +62,7 @@ for o in live:
         sys.exit("js/offers.js : les offres « %s » et « %s » viennent du même établissement mais ne disent pas la même hirondelle : mettez la même année sur toutes ses offres, ou retirez-la de toutes." % (seen_hd[k][0], o.get("id", "?")))
     seen_hd.setdefault(k, (o.get("id", "?"), o.get("hirondelle")))
 
-home = (root / "_home-ouvert.html").read_text(encoding="utf-8")   # the open home, kept aside while Nokime Jobs is closed (3 Nov 2026): index.html is the « bientôt » page
+home = (root / "_home-ouvert.html").read_text(encoding="utf-8")   # the open home, kept aside while Nokime Jobs is closed (3 Nov 2026): index.html is the waitlist page
 home = re.sub(r"\?v=\d+", re.search(r"\?v=\d+", (root / "index.html").read_text(encoding="utf-8")).group(0), home)   # it keeps the ?v=N it was closed with; an offer page takes the current one (tools/bump.py)
 body_end = re.search(r"<body[^>]*>", home).end()   # the home page's door sits between <body> and the masthead: an offer page gets neither the door nor its wall
 head = home[:body_end] + "\n\n"; header = home[home.index('<header class="site-head">'):home.index("</header>") + len("</header>")] + "\n\n"

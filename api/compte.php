@@ -1,5 +1,7 @@
 <?php
-// Private page: the « Postuler » click counts per live offer, and the offers received through the form (api/offre.php).
+// Private page: the waitlist (api/attente.php), the « Postuler » click counts per live offer, and the offers received
+// through the form (api/offre.php). It also erases one address of the waitlist, or all of it after the opening email;
+// that form asks for the key again, so the key is never written into the page.
 // The key comes only through the page's own form (POST), never in the address: an address with ?k= lands in the
 // host's logs and the browser's history, and the page now shows names, emails and phones. Without a valid key the
 // page is that form; a wrong key waits half a second. Only the key's SHA-256 is written here.
@@ -10,13 +12,14 @@ const KEY_HASH = '00b38a17c19de011fa966018758c4a28f8b472986924e15ebc7d92e9f71c76
 $k = $_POST['k'] ?? '';
 if (!is_string($k) || $k === '' || !hash_equals(KEY_HASH, hash('sha256', $k))) {
     if ($k !== '') { usleep(500000); }
+    $lost = isset($_POST['effacer']) ? '<p>Clé refusée : rien n’a été effacé.</p>' : '';
     header('Content-Type: text/html; charset=UTF-8');
     header('Cache-Control: no-store');
     header('X-Robots-Tag: noindex');
     header('Referrer-Policy: no-referrer');
     echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<meta name="robots" content="noindex,nofollow"><title>Nokime Jobs — privé</title></head>'
-        . '<body style="font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px 16px"><form method="post" action="compte.php">'
+        . '<body style="font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px 16px">' . $lost . '<form method="post" action="compte.php">'
         . '<label>Clé <input type="password" name="k" autocomplete="current-password" required autofocus></label> <button type="submit">Ouvrir</button>'
         . '</form></body></html>';
     exit;
@@ -67,8 +70,29 @@ if ($src !== false && preg_match('/window\.NOKIME_JOBS\s*=\s*(\[.*?\]);\s*\n/s',
 }
 usort($rows, function ($a, $b) { return strcmp(isset($b['published']) ? $b['published'] : '', isset($a['published']) ? $a['published'] : ''); });
 
-// Offers received through the form (_offres.php), newest first: erased past thirty days first, then read under the lock.
+// The waitlist: erase what the form below asks for and what is past a year, then read, under one lock. « TOUT EFFACER »
+// goes no further than the newest sign-up the page was showing ($until): whoever signed up since has not had the email.
 require_once __DIR__ . '/_offres.php';
+$gone = isset($_POST['effacer']) && is_string($_POST['effacer']) ? trim($_POST['effacer']) : '';
+$until = isset($_POST['jusqua']) && is_string($_POST['jusqua']) ? $_POST['jusqua'] : '';
+$all = $gone === 'TOUT EFFACER';
+$list = array(); $listRead = false; $listFull = false; $said = '';
+$lk = offres_lock(LOCK_EX);
+if ($lk) {
+    $before = count(offres_read(ATTENTE));
+    $done = offres_purge(ATTENTE, $gone === '' ? null : ($all ? function ($e) use ($until) { return $e['at'] <= $until; } : offres_of($gone)));
+    $list = array_reverse(offres_read(ATTENTE));
+    $listRead = $done;   // false too when the file cannot be read: never shown as an empty list
+    $listFull = @filesize(offres_dir() . '/' . ATTENTE) > ATTENTE_MAX_BYTES;
+    offres_unlock($lk);
+    $n = $before - count($list);
+    if ($gone !== '') { $said = !$done ? 'Rien n’a été effacé : le fichier n’a pas pu être réécrit. Réessayez.' : ($n === 0 ? ($all ? 'Rien n’a été effacé.' : 'Cette adresse n’est pas sur la liste : rien n’a été effacé.') : ($n === 1 ? '1 inscription effacée.' : $n . ' inscriptions effacées.'));
+        if ($all && $done && $list) { $said .= ' Arrivées depuis, donc sans le mail : ' . count($list) . '. Elles restent dans la liste.'; } }
+} elseif ($gone !== '') { $said = 'Rien n’a été effacé : la liste n’a pas pu être verrouillée. Réessayez.'; }
+$sides = array('cherche' => array(), 'recrute' => array());
+foreach ($list as $e) { if (isset($sides[g($e, 'who')])) { $sides[g($e, 'who')][] = g($e, 'email'); } }
+
+// Offers received through the form (_offres.php), newest first: erased past thirty days first, then read under the lock.
 $inbox = array(); $inboxProbe = 0; $inboxFull = false; $inboxRead = false;
 $lk = offres_lock(LOCK_EX);
 if ($lk) { offres_purge('offres.jsonl'); offres_purge('offres-probe.jsonl'); offres_unlock($lk); }
@@ -95,7 +119,7 @@ header('Referrer-Policy: no-referrer');
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Postuler et offres reçues — Nokime Jobs</title>
+<title>Liste d’attente, clics et offres reçues — Nokime Jobs</title>
 <style>
 body{font:16px/1.5 system-ui,sans-serif;color:#17191E;background:#fff;margin:0;padding:24px 16px}
 main{max-width:860px;margin:0 auto}
@@ -108,6 +132,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .zero{color:#B00020;font-weight:600}
 .scroll{overflow-x:auto}
 h2{font-size:1.15rem;margin:36px 0 4px}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;margin:4px 0 14px}
+.said{color:#17191E;font-weight:600}
+.del{margin:16px 0 0;padding:14px 16px;border:1px solid #ddd;border-radius:10px}
+.del input{font:inherit;margin:0 10px 6px 4px}
 .offer{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:0 0 14px}
 .offer h3{font-size:1rem;margin:0 0 2px}
 .offer .when{font-size:.85rem;color:#555;margin:0 0 10px}
@@ -118,7 +146,39 @@ h2{font-size:1.15rem;margin:36px 0 4px}
 </head>
 <body>
 <main>
-<h1>Clics sur « Postuler »</h1>
+<h1>Liste d’attente</h1>
+<?php if ($said !== ''): ?><p class="said" role="status"><?= h($said) ?></p><?php endif; ?>
+<?php if (!$listRead): ?>
+<p class="zero">Lecture impossible : la liste n’a pas pu être ouverte. Réessayez ; si cela dure, le dossier jobs-private est à vérifier.</p>
+<?php else: ?>
+<p>Cherchent une place : <?= count($sides['cherche']) ?>. Recrutent : <?= count($sides['recrute']) ?>. Chacun attend un seul mail, le jour de l’ouverture. Une inscription s’efface seule au bout d’un an.</p>
+<?php if ($listFull): ?>
+<p class="zero">Le fichier de la liste dépasse 1 Mo : plus aucune inscription n’est acceptée.</p>
+<?php endif; ?>
+<?php if ($list): ?>
+<div class="scroll"><table>
+<thead><tr><th>Inscription</th><th>Côté</th><th>Département</th><th>Adresse</th></tr></thead>
+<tbody>
+<?php foreach ($list as $e): ?>
+<tr><td><?= h(substr(g($e, 'at'), 0, 10)) ?></td><td><?= g($e, 'who') === 'recrute' ? 'Recrute' : 'Cherche' ?></td><td><?= h(g($e, 'dept')) ?></td><td><?= h(g($e, 'email')) ?></td></tr>
+<?php endforeach; ?>
+</tbody>
+</table></div>
+<h2>Pour le mail d’ouverture</h2>
+<p>À coller en copie cachée (Cci), jamais dans « À » : sinon chacun voit l’adresse des autres.</p>
+<?php foreach (array('cherche' => 'Cherchent une place', 'recrute' => 'Recrutent') as $s => $t): if (!$sides[$s]) { continue; } ?>
+<label><?= $t ?><textarea rows="3" readonly><?= h(implode(', ', $sides[$s])) ?></textarea></label>
+<?php endforeach; ?>
+<form class="del" method="post" action="compte.php" autocomplete="off">
+<p>Quelqu’un demande à être retiré : tapez son adresse. Une fois le mail d’ouverture parti : tapez TOUT EFFACER, puis supprimez aussi ce mail de vos messages envoyés et de la corbeille. C’est définitif. Qui s’est inscrit depuis l’ouverture de cette page reste dans la liste.</p>
+<input type="hidden" name="jusqua" value="<?= h(g($list[0], 'at')) ?>">
+<label>Clé <input type="password" name="k" autocomplete="current-password" required></label>
+<label>À effacer <input type="text" name="effacer" size="30" autocomplete="off" required></label>
+<button type="submit">Effacer</button>
+</form>
+<?php endif; endif; ?>
+
+<h2>Clics sur « Postuler »</h2>
 <p>Au <?= h($todayS) ?>. Un clic compte pour une offre et un jour ; 7 jours = aujourd’hui et les six précédents, 30 jours de même. Rien n’identifie personne.</p>
 <?php if ($full): ?>
 <p class="zero">Le fichier des clics dépasse 5 Mo : plus aucun clic n’est compté. Archivez jobs-private/postuler.csv hors du serveur, puis videz-le.</p>
