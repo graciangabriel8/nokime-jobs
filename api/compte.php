@@ -151,7 +151,7 @@ textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;margin:4p
 <?php if (!$listRead): ?>
 <p class="zero">Lecture impossible : la liste n’a pas pu être ouverte. Réessayez ; si cela dure, le dossier jobs-private est à vérifier.</p>
 <?php else: ?>
-<p>Cherchent une place : <?= count($sides['cherche']) ?>. Recrutent : <?= count($sides['recrute']) ?>. Chacun attend un seul mail, le jour de l’ouverture. Une inscription s’efface seule au bout d’un an.</p>
+<p>Cherchent une place : <?= count($sides['cherche']) ?>. Recrutent : <?= count($sides['recrute']) ?>. Chacun attend un mail le jour de l’ouverture ; ceux qui recrutent peuvent en recevoir un autre un peu avant. Rien de plus. Une inscription s’efface seule au bout d’un an.</p>
 <?php if ($listFull): ?>
 <p class="zero">Le fichier de la liste dépasse 1 Mo : plus aucune inscription n’est acceptée.</p>
 <?php endif; ?>

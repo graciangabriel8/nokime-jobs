@@ -1,7 +1,7 @@
 # Nokime Jobs
 
-> Nokime Jobs ouvre bientôt : des stages, des alternances et des saisons en hôtellerie-restauration, avec une charte d’accueil. En attendant, la page d’accueil tient une liste d’attente : un seul mail, le jour de l’ouverture.
-> Nokime Jobs opens soon: internships, apprenticeships and seasons in hotels and restaurants, with a welcome charter. Meanwhile, the home page holds a waitlist: one email, on opening day.
+> Nokime Jobs ouvre bientôt : des stages, des alternances et des saisons en hôtellerie-restauration, avec une charte d’accueil. En attendant, la page d’accueil tient une liste d’attente : un mail le jour de l’ouverture, et un autre un peu avant pour ceux qui recrutent.
+> Nokime Jobs opens soon: internships, apprenticeships and seasons in hotels and restaurants, with a welcome charter. Meanwhile, the home page holds a waitlist: one email on opening day, and one shortly before for those who are hiring.
 
 ## Pages
 

@@ -110,7 +110,7 @@ window.NOKIME_I18N = {
     titleSoon: "Nokime Jobs: the waitlist", descSoon: "Internships, apprenticeships and seasons in hotels and restaurants: the site opens soon. Sign up and we’ll write to you on opening day.",
     soonTitle1: "The waitlist for ", soonTitle2: "Nokime Jobs.", soonLead: "Internships, apprenticeships and seasons in hotels and restaurants: the site opens soon. Sign up and we’ll write to you on opening day.", 
     listeWho: "Your situation", listeSeek: "I’m looking for work", listeHire: "I’m hiring", listeMail: "Your email address", listeDept: "Département (optional)", listeMailT: "A complete address, for example name@example.com", listeDeptT: "The number, for example 01, 42 or 2A; or nothing", listeData: "Your data and your rights", listeGo: "Join the waitlist",
-    listeErr: "That didn’t work. Try again, or write to us at contact@nokime.fr.", listeNote: "One email, on opening day, then we erase your address. From age 15.",
+    listeErr: "That didn’t work. Try again, or write to us at contact@nokime.fr.", listeNote: "One email on opening day, and one shortly before if you’re hiring. Then we erase your address. From age 16.",
     listeOkT: "You’re on the waitlist.", listeOkP: "We’ll write to you on opening day. Until then, you can follow us on Instagram.",
     titleSchools: "For schools — Nokime Jobs", descSchools: "For hospitality schools: readable internship and seasonal offers in the kitchen, dining room, rooms division and spa, and a direct application.",
     schTitle: "For schools.", schLead: "A page to hand to your students: the offers say everything, they write to the establishment, the agreement stays with you.", schCta: "Write to Nokime",

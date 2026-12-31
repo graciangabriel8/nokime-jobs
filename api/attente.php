@@ -1,7 +1,7 @@
 <?php
 // The waitlist of the closed page (index.html, js/liste.js): one address, whether the person looks for a place or
 // hires, and their département if they gave it, kept as one JSON line in <home>/jobs-private/attente.jsonl (see
-// _offres.php). They get one email, on opening day, then the list is erased; a sign-up is erased a year after it
+// _offres.php). They get one email on opening day (those who hire, one more shortly before), then the list is erased; a sign-up is erased a year after it
 // arrives in any case, here, on the private page (api/compte.php, where one address can also be erased on request)
 // and by the daily task. No IP address, user agent or cookie is read or kept, and no email leaves from here.
 // Signing up again replaces the earlier line. The answer never says whether an address was already there.
